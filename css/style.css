@@ -1,0 +1,222 @@
+/* --- 变量定义 --- */
+:root {
+    --primary-color: #4a90e2;
+    --text-color: #2c3e50;
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.4);
+    --blur-strength: 20px;
+}
+
+/* --- 全局布局 (Flex Sticky Footer) --- */
+body {
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    margin: 0;
+    color: var(--text-color);
+    line-height: 1.8;
+    background-color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a { text-decoration: none; color: inherit; transition: all 0.3s; }
+a:hover { color: var(--primary-color); }
+
+/* --- 背景图 --- */
+.background-image {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    background: url('../images/bg.jpg') no-repeat center center/cover;
+}
+
+/* --- 磨砂导航 (全宽) --- */
+.glass-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: var(--glass-border);
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+.header-content {
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    padding: 0 40px;
+    box-sizing: border-box;
+}
+.logo { font-size: 1.2em; font-weight: bold; }
+nav a { margin-left: 20px; font-size: 0.95em; color: #555; }
+nav a:hover { color: var(--primary-color); }
+
+/* --- 主容器 (自动撑开) --- */
+.container {
+    max-width: 800px;
+    width: 100%;
+    margin: 100px auto 0;
+    padding: 0 20px;
+    box-sizing: border-box;
+    flex: 1; 
+}
+
+/* --- 磨砂卡片通用 --- */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--blur-strength));
+    -webkit-backdrop-filter: blur(var(--blur-strength));
+    border: var(--glass-border);
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* --- 首页文章列表 --- */
+.post-title { margin: 0 0 10px; font-size: 1.8em; }
+.post-meta { font-size: 0.85em; color: #666; margin-bottom: 15px; }
+.meta-divider { margin: 0 8px; color: #ccc; }
+.btn-readmore {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 20px;
+    background: var(--primary-color);
+    color: #fff !important;
+    border-radius: 30px;
+    font-size: 0.9em;
+}
+.btn-readmore:hover {
+    background: #357abd;
+    transform: scale(1.05);
+}
+
+/* --- 个人主页 Cover 样式 (重点修复区域) --- */
+.profile-wrapper {
+    display: flex; justify-content: center; align-items: center;
+    min-height: 60vh; /* 保证高度 */
+    height: auto;
+    padding: 40px 0; /* 防止上下贴边 */
+}
+
+.profile-card {
+    text-align: center; 
+    max-width: 400px; 
+    width: 100%; 
+    padding: 50px 30px; /* 增加内部空间 */
+    
+    /* 核心修复：使用 Flex 列布局，强制拉开间距 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar img {
+    width: 120px; height: 120px; border-radius: 50%;
+    border: 4px solid rgba(255,255,255,0.5);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.5s;
+    margin-bottom: 20px; /* 头像下间距 */
+}
+.avatar img:hover { transform: rotate(360deg); }
+
+.profile-name { 
+    margin: 0 0 10px 0; /* 修正间距 */
+    font-size: 2.2em; 
+    line-height: 1.2;
+}
+
+.profile-bio { 
+    color: #555; 
+    font-size: 1.1em; 
+    margin: 0 0 25px 0; /* 简介下间距 */
+}
+
+.social-links {
+    margin-bottom: 35px; /* 强制给图标下面留出 35px 的死空间 */
+    width: 100%;
+    display: block; /* 确保它独占一行 */
+}
+
+.social-links a {
+    display: inline-block; width: 40px; height: 40px; line-height: 40px;
+    background: rgba(255,255,255,0.8); /* 稍微白一点 */
+    border-radius: 50%;
+    margin: 0 8px; font-size: 1.2em;
+    vertical-align: middle; /* 防止垂直对齐问题 */
+}
+
+.enter-btn {
+    margin-top: 5px; /* 按钮容器再加一点顶距 */
+}
+
+.btn-enter {
+    display: inline-block; padding: 12px 40px;
+    background: linear-gradient(45deg, var(--primary-color), #6dd5ed);
+    color: white !important; border-radius: 50px;
+    font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    font-size: 1.1em;
+}
+
+/* --- 分页 --- */
+.pagination { text-align: center; padding: 15px; }
+.page-number, .extend {
+    display: inline-block; padding: 5px 12px; margin: 0 5px;
+    border-radius: 5px; background: rgba(255,255,255,0.5);
+}
+.page-number.current { background: var(--primary-color); color: #fff; }
+
+/* --- 文章内页 --- */
+.post-header-full { text-align: center; margin-bottom: 40px; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 20px; }
+.post-content img { max-width: 100%; border-radius: 8px; }
+.post-tags { margin-top: 30px; padding-top: 20px; border-top: 1px dashed #ccc; }
+.post-nav { display: flex; justify-content: space-between; margin-top: 30px; }
+
+/* --- 动画 --- */
+.fade-in-up { animation: fadeInUp 0.8s ease-out; }
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 归档 & 友链 --- */
+.archive-header, .links-header { text-align: center; margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px solid rgba(0,0,0,0.05); }
+.archive-year { font-size: 1.8em; font-weight: bold; color: var(--primary-color); margin: 30px 0 15px; padding-left: 10px; border-left: 4px solid var(--primary-color); }
+.year-list { margin-left: 10px; padding-left: 20px; border-left: 2px dashed rgba(255,255,255,0.4); }
+.archive-item { padding: 10px 0; transition: transform 0.2s; display: flex; align-items: center; }
+.archive-item:hover { transform: translateX(10px); }
+.archive-date { font-family: monospace; color: #666; margin-right: 20px; font-size: 1.1em; }
+.archive-link { font-size: 1.1em; font-weight: 500; border-bottom: 1px dashed transparent; }
+.archive-link:hover { border-bottom-color: var(--primary-color); }
+
+.links-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+.link-card { display: flex; align-items: center; background: rgba(255, 255, 255, 0.4); padding: 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.3); transition: all 0.3s; }
+.link-card:hover { background: rgba(255, 255, 255, 0.8); transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); color: var(--text-color) !important; }
+.link-avatar img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; margin-right: 15px; border: 2px solid #fff; }
+.link-info { flex: 1; overflow: hidden; }
+.link-info h3 { margin: 0 0 5px; font-size: 1.1em; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.link-info p { margin: 0; font-size: 0.85em; color: #666; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* --- 页脚 (一行胶囊) --- */
+.glass-footer {
+    width: fit-content; min-width: 300px;
+    margin: 40px auto 30px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9em; padding: 12px 30px; text-align: center;
+    flex-shrink: 0; 
+}
+.footer-content { display: flex; justify-content: center; align-items: center; gap: 15px; }
+.divider { color: rgba(255, 255, 255, 0.4); }
+.glass-footer a { color: #fff; border-bottom: 1px dashed rgba(255, 255, 255, 0.5); }
+.glass-footer a:hover { color: var(--primary-color); border-bottom-style: solid; }
